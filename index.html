@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Drawing Game">
+<meta name="theme-color" content="#123524">
+<title>The Drawing Game</title>
+<!--
+  ================================================================
+  THE WORD LISTS: edit these with any plain-text editor.
+  ----------------------------------------------------------------
+  - One word or phrase per line.
+  - A line starting with "#" starts a section.
+  - GAME 1, GAME 2 and GAME 3 are played in order, exactly as written.
+  - RANDOM GAMES (from game 4 on) draw from the RANDOM GAMES and
+    ABSTRACT sections, avoiding words already played.
+  - You can add more sections named GAME 4, GAME 5 ... if you like.
+  - Don't add a line containing "</" (it would end this block).
+  ================================================================
+-->
+<script type="text/plain" id="word-lists">
+# GAME 1
+racing car
+snowman
+giraffe
+lighthouse
+downhill skis
+hot air balloon
+sneezing
+embarrassment
+pirate ship
+roller coaster
+gingerbread house
+octopus
+traffic jam
+grand piano
+volcano
+nostalgia
+bungee jumping
+Statue of Liberty
+snow globe
+Santa stuck in a chimney
+
+# GAME 2
+penguin
+helicopter
+birthday cake
+toboggan
+submarine
+juggler
+déjà vu
+Eiffel Tower
+hiccups
+reindeer
+spider web
+astronaut
+haircut
+bagpipes
+tornado
+procrastination
+sumo wrestling
+candy cane
+Ferris wheel
+message in a bottle
+
+# GAME 3
+hockey goalie
+kangaroo
+umbrella
+castle
+ice skates
+scuba diver
+popcorn
+jealousy
+sleepwalking
+mistletoe
+windmill
+flamingo
+tightrope walker
+alarm clock
+Monday morning
+dragon
+parachute
+karaoke
+ugly Christmas sweater
+solar eclipse
+
+# RANDOM GAMES
+snowboarder
+snowplow
+igloo
+nutcracker
+advent calendar
+fireplace
+Christmas stocking
+snowball fight
+shovelling snow
+ski lift
+polar bear
+sleigh ride
+sailboat
+canoe
+treasure map
+desert island
+anchor
+jellyfish
+shark
+seahorse
+lobster
+surfing
+peacock
+porcupine
+sloth
+hedgehog
+chameleon
+bat
+beehive
+snail
+moose
+beaver
+owl
+camel
+elephant
+crocodile
+woodpecker
+merry-go-round
+bumper cars
+circus tent
+magician
+unicycle
+mime
+scarecrow
+rainbow
+lightning
+iceberg
+waterfall
+cactus
+palm tree
+campfire
+tent
+hammock
+sandcastle
+sunburn
+rocket
+UFO
+satellite
+telescope
+robot
+drawbridge
+knight in armour
+mermaid
+unicorn
+wizard
+vampire
+ghost
+mummy
+haunted house
+pyramid
+Leaning Tower of Pisa
+totem pole
+blender
+toaster
+waffle
+stack of pancakes
+corkscrew
+rolling pin
+cheese grater
+ice cream cone
+spaghetti
+pizza
+fondue
+sushi
+hot dog
+fried egg
+banana split
+lollipop
+pineapple
+corn on the cob
+dentist
+car wash
+traffic light
+speed bump
+parking ticket
+flat tire
+tow truck
+fire truck
+ambulance
+garbage truck
+bulldozer
+escalator
+shopping cart
+vending machine
+yawning
+brushing teeth
+high five
+tug of war
+hide and seek
+selfie
+yoga
+arm wrestling
+pillow fight
+push-ups
+fishing
+knitting
+ironing
+vacuuming
+opera singer
+orchestra conductor
+drummer
+accordion
+harp
+electric guitar
+DJ
+tennis
+bowling
+archery
+golf
+skateboarding
+ski jump
+curling
+boxing
+high jump
+fencing
+referee
+trophy
+lightbulb
+smartphone
+Wi-Fi
+washing machine
+hourglass
+compass
+magnifying glass
+microscope
+typewriter
+X-ray
+ladder
+wheelbarrow
+chainsaw
+mousetrap
+piggy bank
+pirate
+cowboy
+ninja
+superhero
+ballerina
+chef
+lumberjack
+
+# ABSTRACT
+freedom
+gravity
+time travel
+echo
+writer's block
+peer pressure
+homesick
+jet lag
+surprise
+boredom
+luck
+a secret
+</script>
+<style>
+  :root {
+    --bg: #123524;
+    --bg2: #0c2619;
+    --card: #fffaf0;
+    --ink: #1d1d1d;
+    --muted: #6b6b6b;
+    --gold: #e8b923;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(ellipse at top, #1b4a33, var(--bg) 55%, var(--bg2));
+    color: #fff;
+    touch-action: manipulation;
+    -webkit-user-select: none; user-select: none;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    min-height: 100%;
+  }
+  button { font: inherit; cursor: pointer; border: 0; touch-action: manipulation; }
+  input, textarea { font: inherit; -webkit-user-select: text; user-select: text; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 40px; margin: 8px 0 4px; letter-spacing: -0.5px; }
+  h2 { font-size: 22px; margin: 28px 0 12px; color: var(--gold); text-transform: uppercase; letter-spacing: 1.5px; }
+  .sub { color: #cfe3d6; margin: 0 0 8px; font-size: 18px; }
+  .panel { background: rgba(255,255,255,0.07); border-radius: var(--radius); padding: 20px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .pill { background: rgba(255,255,255,0.12); color: #fff; padding: 12px 20px; border-radius: 999px; font-size: 18px; font-weight: 600; }
+  .pill.on { background: var(--gold); color: #222; }
+  .btn { background: var(--gold); color: #222; font-weight: 700; font-size: 22px; padding: 18px 30px; border-radius: 18px; }
+  .btn.big { font-size: 30px; padding: 24px 44px; }
+  .btn.ghost { background: rgba(255,255,255,0.14); color: #fff; }
+  .btn.small { font-size: 17px; padding: 12px 18px; border-radius: 14px; }
+  .stepper { display: flex; align-items: center; gap: 10px; }
+  .stepper b { font-size: 28px; min-width: 48px; text-align: center; }
+  .stepper button { width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,0.15); color: #fff; font-size: 28px; font-weight: 700; }
+  .label { font-size: 18px; color: #cfe3d6; min-width: 210px; }
+  .teamname { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+  .teamname .dot { width: 26px; height: 26px; border-radius: 50%; flex: none; }
+  .teamname input { flex: 1; font-size: 22px; padding: 12px 16px; border-radius: 14px; border: 0; background: var(--card); color: var(--ink); }
+  ol.words { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 16px; }
+  @media (max-width: 700px) { ol.words { columns: 1; } }
+  ol.words li { break-inside: avoid; display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.08); border-radius: 14px; padding: 8px 8px 8px 14px; margin-bottom: 8px; font-size: 20px; }
+  ol.words li .n { color: var(--gold); font-weight: 700; width: 30px; flex: none; }
+  ol.words li .w { flex: 1; }
+  ol.words li .abs { font-size: 13px; color: #222; background: #b9d7f0; border-radius: 6px; padding: 2px 6px; margin-left: 6px; vertical-align: middle; }
+  ol.words li button { background: rgba(255,255,255,0.14); color: #fff; border-radius: 10px; width: 44px; height: 44px; font-size: 20px; flex: none; }
+  textarea { width: 100%; min-height: 120px; border-radius: 14px; border: 0; padding: 12px; font-size: 18px; background: var(--card); color: var(--ink); }
+  .footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .hint { color: #a9c7b4; font-size: 15px; }
+
+  /* Full-screen word displays */
+  .screen { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; padding: 28px; }
+  .screen .top { display: flex; justify-content: space-between; align-items: center; font-size: 24px; font-weight: 700; }
+  .screen .middle { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 28px; }
+  .screen .bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .wordcard { background: var(--card); color: var(--ink); border-radius: 32px; padding: 36px 48px; width: min(92vw, 1000px); box-shadow: 0 20px 60px rgba(0,0,0,0.35); }
+  .wordcard .lbl { font-size: 20px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); font-weight: 700; }
+  .wordcard .huge { font-size: clamp(52px, 10vw, 128px); font-weight: 800; line-height: 1.05; margin-top: 10px; overflow-wrap: anywhere; }
+  .lastcard { background: rgba(255,255,255,0.18); border-radius: 24px; padding: 18px 32px; width: min(92vw, 1000px); }
+  .lastcard .lbl { font-size: 17px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.85; font-weight: 700; }
+  .lastcard .mid { font-size: clamp(30px, 5vw, 52px); font-weight: 700; margin-top: 4px; overflow-wrap: anywhere; }
+  .celebrate { font-size: clamp(44px, 8vw, 96px); font-weight: 800; }
+
+  /* Play board */
+  .board-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; }
+  .clock { font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .teams { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .team { border-radius: 28px; padding: 26px; color: #fff; text-align: left; min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 30px rgba(0,0,0,0.3); position: relative; }
+  .team:active { transform: scale(0.98); }
+  .team .nm { font-size: 34px; font-weight: 800; overflow-wrap: anywhere; }
+  .team .st { font-size: 22px; font-weight: 600; opacity: 0.95; }
+  .team .since { font-size: 18px; opacity: 0.85; font-variant-numeric: tabular-nums; }
+  .bar { height: 14px; background: rgba(0,0,0,0.25); border-radius: 99px; overflow: hidden; margin: 12px 0 6px; }
+  .bar > i { display: block; height: 100%; background: #fff; border-radius: 99px; }
+  .team.done { opacity: 0.9; }
+  .team .medal { font-size: 40px; }
+  .team-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .team-wrap .repeat { align-self: flex-start; }
+  .tap { font-size: 16px; opacity: 0.8; margin-top: 6px; }
+
+  table.results { width: 100%; border-collapse: collapse; font-size: 22px; }
+  table.results td { padding: 12px 10px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  table.results td.r { text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+
+// ---------------------------------------------------------------- word pool
+// Parse the plain-text word lists at the top of the file.
+const SECTIONS = (() => {
+  const out = {}; let cur = null;
+  document.getElementById("word-lists").textContent.split("\n").forEach(line => {
+    const t = line.trim();
+    if (!t) return;
+    if (t.startsWith("#")) { cur = t.replace(/^#+/, "").trim().toUpperCase(); out[cur] = out[cur] || []; return; }
+    if (cur) out[cur].push(t);
+  });
+  return out;
+})();
+const PRESETS = Object.keys(SECTIONS).filter(k => /^GAME \d+$/.test(k))
+  .sort((x, y) => parseInt(x.slice(5)) - parseInt(y.slice(5))).map(k => SECTIONS[k]).filter(l => l.length);
+const CONCRETE = SECTIONS["RANDOM GAMES"] || [];
+const ABSTRACT = SECTIONS["ABSTRACT"] || [];
+const ABSTRACT_SET = new Set(ABSTRACT.map(w => w.toLowerCase()));
+const PRESET_SET = new Set(PRESETS.flat().map(w => w.toLowerCase()));
+const PLAYED_KEY = "drawingGame.presetsPlayed.v1";
+function playedPresets() {
+  try { return JSON.parse(localStorage.getItem(PLAYED_KEY)) || []; } catch (e) { return []; }
+}
+function nextPreset() {
+  const p = playedPresets();
+  for (let i = 0; i < PRESETS.length; i++) if (!p.includes(i)) return i;
+  return "random";
+}
+
+const COLORS = ["#c0392b", "#1e8449", "#2471a3", "#b7860b", "#7d3c98"];
+const DEFAULT_NAMES = ["Red Team", "Green Team", "Blue Team", "Gold Team", "Purple Team"];
+
+const KEY = "drawingGame.state.v1";
+const USED_KEY = "drawingGame.used.v1";
+
+// ---------------------------------------------------------------- state
+let S = load();
+// The screen on show (a team's word card, a finish, ...) is saved too, so a reload comes back to it.
+let view = (S.view && S.view.screen && S.phase === "play" && S.teams[S.view.team]) ? S.view : { screen: null };
+
+function freshState() {
+  return {
+    phase: "setup",            // setup | first | play | results
+    teamCount: 3,
+    names: DEFAULT_NAMES.slice(),
+    wordCount: 20,
+    abstractCount: 2,
+    custom: "",
+    listChoice: nextPreset(),  // 0, 1, 2 (prepared lists) or "random"
+    words: [],
+    teams: [],
+    startedAt: null,
+    finishOrder: [],
+    endedAt: null
+  };
+}
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && s.phase) {
+      if (s.listChoice === undefined) { s.listChoice = nextPreset(); if (s.phase === "setup") s.words = []; }
+      return s;
+    }
+  } catch (e) {}
+  return freshState();
+}
+function store(key, value) {
+  try {
+    localStorage.setItem(key, value);
+    if (localStorage.getItem(key) !== value) throw new Error("read-back mismatch");
+    showSaveWarning(false);
+  } catch (e) {
+    showSaveWarning(true);
+  }
+}
+function save() { store(KEY, JSON.stringify(S)); }
+function showSaveWarning(on) {
+  let el = document.getElementById("save-warning");
+  if (!on) { if (el) el.remove(); return; }
+  if (el) return;
+  el = document.createElement("div");
+  el.id = "save-warning";
+  el.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b00020;color:#fff;font-size:20px;font-weight:700;padding:14px 20px;text-align:center";
+  el.textContent = "⚠️ This iPad is not saving the game (private browsing?). Don't reload or close this page.";
+  document.body.appendChild(el);
+}
+function usedWords() {
+  try { return new Set(JSON.parse(localStorage.getItem(USED_KEY)) || []); } catch (e) { return new Set(); }
+}
+function rememberUsed(words) {
+  const u = usedWords(); words.forEach(w => u.add(w.toLowerCase()));
+  store(USED_KEY, JSON.stringify([...u]));
+}
+
+// ---------------------------------------------------------------- word drawing
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function customWords() {
+  return S.custom.split("\n").map(s => s.trim()).filter(Boolean);
+}
+function isAbstract(w) { return ABSTRACT_SET.has(w.toLowerCase()); }
+// Pool of one kind, preferring words not played in earlier games and not already in the list.
+function pool(kind, exclude) {
+  const base = kind === "abstract" ? ABSTRACT : CONCRETE.concat(customWords());
+  const ex = new Set([...exclude].map(w => w.toLowerCase()));
+  const notIn = base.filter(w => !ex.has(w.toLowerCase()));
+  const used = usedWords();
+  const fresh = notIn.filter(w => !used.has(w.toLowerCase()) && !PRESET_SET.has(w.toLowerCase()));
+  return shuffle(fresh.length ? fresh : notIn);
+}
+function drawList() {
+  if (S.listChoice !== "random") {
+    S.words = presetWords(S.listChoice).slice();
+    S.wordCount = S.words.length;
+    return;
+  }
+  const n = S.wordCount, a = Math.min(S.abstractCount, n);
+  // custom words always make it in (if there's room)
+  const custom = shuffle(customWords()).slice(0, n - a);
+  const concrete = custom.concat(pool("concrete", custom).slice(0, n - a - custom.length));
+  shuffle(concrete);
+  const abstract = pool("abstract", []).slice(0, a);
+  // abstract words never come first: drop them somewhere after word 3
+  const list = concrete.slice();
+  abstract.forEach(w => {
+    const min = Math.min(3, list.length);
+    const at = min + Math.floor(Math.random() * (list.length - min + 1));
+    list.splice(at, 0, w);
+  });
+  S.words = list;
+}
+// Changes made on the setup screen to a prepared list are kept on this iPad.
+const EDITS_KEY = "drawingGame.presetEdits.v1";
+function presetEdits() { try { return JSON.parse(localStorage.getItem(EDITS_KEY)) || {}; } catch (e) { return {}; } }
+function presetWords(i) { return presetEdits()[i] || PRESETS[i]; }
+function keepPresetEdit() {
+  if (S.listChoice === "random") return;
+  const e = presetEdits(); e[S.listChoice] = S.words.slice(); store(EDITS_KEY, JSON.stringify(e));
+}
+function resetPreset() {
+  const e = presetEdits(); delete e[S.listChoice]; store(EDITS_KEY, JSON.stringify(e));
+  drawList(); save(); render();
+}
+function chooseList(c) {
+  S.listChoice = c;
+  if (c === "random" && S.wordCount < 5) S.wordCount = 20;
+  drawList(); save(); render();
+}
+function swapWord(i) {
+  const kind = isAbstract(S.words[i]) ? "abstract" : "concrete";
+  const next = pool(kind, S.words)[0];
+  if (next) { S.words[i] = next; keepPresetEdit(); save(); render(); }
+}
+function editWord(i) {
+  const w = prompt("Change word " + (i + 1) + " to:", S.words[i]);
+  if (w && w.trim()) { S.words[i] = w.trim(); keepPresetEdit(); save(); render(); }
+}
+
+// ---------------------------------------------------------------- game actions
+function startGame() {
+  if (!S.words.length) drawList();
+  const n = S.teamCount;
+  S.teams = [];
+  for (let i = 0; i < n; i++) {
+    S.teams.push({ name: (S.names[i] || DEFAULT_NAMES[i]).trim() || DEFAULT_NAMES[i], color: COLORS[i], given: [], finishedAt: null });
+  }
+  S.finishOrder = [];
+  S.endedAt = null;
+  S.phase = "first";
+  rememberUsed(S.words);
+  if (S.listChoice !== "random") {
+    const p = playedPresets();
+    if (!p.includes(S.listChoice)) { p.push(S.listChoice); store(PLAYED_KEY, JSON.stringify(p)); }
+  }
+  save(); render();
+}
+function go() {
+  const now = Date.now();
+  S.startedAt = now;
+  S.teams.forEach(t => { t.given = [now]; t.finishedAt = null; });
+  S.phase = "play";
+  save(); wakeLock(); render();
+}
+function teamTap(i) {
+  const t = S.teams[i];
+  if (t.finishedAt) return;
+  const pos = t.given.length - 1;
+  const now = Date.now();
+  if (pos < S.words.length - 1) {
+    t.given.push(now);
+    view = { screen: "reveal", team: i, shownAt: now };
+  } else {
+    t.finishedAt = now;
+    S.finishOrder.push(i);
+    view = { screen: "finish", team: i, shownAt: now };
+  }
+  save(); render();
+}
+function undo(i) {
+  const t = S.teams[i];
+  if (t.finishedAt) {
+    t.finishedAt = null;
+    S.finishOrder = S.finishOrder.filter(x => x !== i);
+  } else if (t.given.length > 1) {
+    t.given.pop();
+  }
+  view = { screen: null };
+  save(); render();
+}
+function closeOverlay() {
+  if (view.shownAt && Date.now() - view.shownAt < 500) return; // swallow a double-tap
+  view = { screen: null };
+  if (S.phase === "play" && S.teams.every(t => t.finishedAt)) { S.phase = "results"; S.endedAt = Date.now(); save(); }
+  render();
+}
+function endGame() {
+  if (!confirm("End the game now and show the results?")) return;
+  S.phase = "results"; S.endedAt = Date.now(); view = { screen: null }; save(); render();
+}
+function newGame() {
+  if (S.phase !== "setup" && S.phase !== "results" && !confirm("Abandon this game and set up a new one?")) return;
+  const keep = { teamCount: S.teamCount, names: S.names, wordCount: S.wordCount, abstractCount: S.abstractCount, custom: S.custom };
+  S = Object.assign(freshState(), keep);
+  S.wordCount = S.listChoice === "random" ? S.wordCount : 20;
+  drawList();
+  view = { screen: null };
+  save(); render();
+}
+
+// ---------------------------------------------------------------- helpers
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function fmt(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+  return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(ss).padStart(2, "0");
+}
+function ordinal(n) { return ["1st", "2nd", "3rd", "4th", "5th"][n - 1] || n + "th"; }
+function medal(n) { return ["🥇", "🥈", "🥉"][n - 1] || "🏁"; }
+
+let lock = null;
+async function wakeLock() {
+  try { if ("wakeLock" in navigator && !lock) { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => { lock = null; }); } } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.phase === "play") wakeLock(); });
+
+// ---------------------------------------------------------------- rendering
+const app = document.getElementById("app");
+function render() {
+  S.view = view;
+  save();
+  document.body.style.background = "";
+  if (view.screen === "reveal") return renderReveal();
+  if (view.screen === "finish") return renderFinish();
+  if (view.screen === "repeat") return renderRepeat();
+  if (S.phase === "setup") return renderSetup();
+  if (S.phase === "first") return renderFirst();
+  if (S.phase === "play") return renderPlay();
+  return renderResults();
+}
+
+function renderSetup() {
+  if (!S.words.length) drawList();
+  const teamPills = [2, 3, 4, 5].map(n => `<button class="pill ${n === S.teamCount ? "on" : ""}" data-teams="${n}">${n}</button>`).join("");
+  const played = playedPresets();
+  const listPills = PRESETS.map((_, i) =>
+    `<button class="pill ${S.listChoice === i ? "on" : ""}" data-list="${i}">Game ${i + 1}${played.includes(i) ? " ✓" : ""}</button>`).join("")
+    + `<button class="pill ${S.listChoice === "random" ? "on" : ""}" data-list="random">Random</button>`;
+  const names = Array.from({ length: S.teamCount }, (_, i) =>
+    `<div class="teamname"><span class="dot" style="background:${COLORS[i]}"></span><input data-name="${i}" placeholder="${DEFAULT_NAMES[i]}" autocomplete="off" autocapitalize="words" value="${esc(S.names[i] || DEFAULT_NAMES[i])}"></div>`).join("");
+  const words = S.words.map((w, i) =>
+    `<li><span class="n">${i + 1}</span><span class="w" data-edit="${i}">${esc(w)}${isAbstract(w) ? '<span class="abs">abstract</span>' : ""}</span><button data-swap="${i}" title="Swap for another word">↻</button></li>`).join("");
+  app.innerHTML = `
+  <div class="wrap">
+    <h1>🎄 The Drawing Game</h1>
+    <p class="sub">Set up the teams, check the word list, then start.</p>
+
+    <h2>Teams</h2>
+    <div class="panel">
+      <div class="row" style="margin-bottom:12px"><span class="label">Number of teams</span>${teamPills}</div>
+      <p class="hint" style="margin:0 0 4px">Tap a name to type your own.</p>
+      ${names}
+    </div>
+
+    <h2>Words</h2>
+    <div class="panel">
+      <div class="row" style="margin-bottom:16px"><span class="label">Word list</span>${listPills}</div>
+      ${S.listChoice === "random" ? `
+      <div class="row" style="margin-bottom:14px">
+        <span class="label">Words per game</span>
+        <div class="stepper"><button data-step="wordCount:-1">−</button><b>${S.wordCount}</b><button data-step="wordCount:1">+</button></div>
+      </div>
+      <div class="row" style="margin-bottom:18px">
+        <span class="label">Abstract words</span>
+        <div class="stepper"><button data-step="abstractCount:-1">−</button><b>${S.abstractCount}</b><button data-step="abstractCount:1">+</button></div>
+      </div>` : `<p class="hint" style="margin-top:0">Prepared list for game ${S.listChoice + 1}: ${S.words.length} words, in this order. Your changes here are kept on this iPad.</p>`}
+      <ol class="words">${words}</ol>
+      <div class="row" style="margin-top:12px">
+        ${S.listChoice === "random"
+          ? `<button class="btn ghost small" id="reshuffle">↻ Draw a whole new list</button>`
+          : (presetEdits()[S.listChoice] ? `<button class="btn ghost small" id="resetpreset">Undo my changes to this list</button>` : "")}
+        <span class="hint">Tap a word to type your own, or ↻ to swap it.</span>
+      </div>
+    </div>
+
+    <h2>Your own words</h2>
+    <div class="panel">
+      <p class="hint" style="margin-top:0">One per line. These go into the next list you draw (press "Draw a whole new list").</p>
+      <textarea id="custom" placeholder="e.g. Grandpa's moustache">${esc(S.custom)}</textarea>
+    </div>
+
+    <div class="footer">
+      <button class="btn ghost small" id="reset">⟲ Reset to Game 1</button>
+      <button class="btn big" id="start">Start game →</button>
+    </div>
+  </div>`;
+
+  app.querySelectorAll("[data-teams]").forEach(b => b.onclick = () => { S.teamCount = +b.dataset.teams; save(); render(); });
+  app.querySelectorAll("[data-name]").forEach(inp => inp.oninput = () => { S.names[+inp.dataset.name] = inp.value; save(); });
+  app.querySelectorAll("[data-step]").forEach(b => b.onclick = () => {
+    const [k, d] = b.dataset.step.split(":");
+    const lim = k === "wordCount" ? [5, 40] : [0, 5];
+    S[k] = Math.min(lim[1], Math.max(lim[0], S[k] + +d));
+    if (k === "wordCount") {
+      if (S.words.length > S.wordCount) S.words = S.words.slice(0, S.wordCount);
+      while (S.words.length < S.wordCount) { const w = pool("concrete", S.words)[0]; if (!w) break; S.words.push(w); }
+    } else {
+      drawList();
+    }
+    save(); render();
+  });
+  app.querySelectorAll("[data-swap]").forEach(b => b.onclick = () => swapWord(+b.dataset.swap));
+  app.querySelectorAll("[data-edit]").forEach(el => el.onclick = () => editWord(+el.dataset.edit));
+  const rs = document.getElementById("reshuffle"); if (rs) rs.onclick = () => { drawList(); save(); render(); };
+  const rp = document.getElementById("resetpreset"); if (rp) rp.onclick = () => { if (confirm("Put this list back the way it is in the file?")) resetPreset(); };
+  app.querySelectorAll("[data-list]").forEach(b => b.onclick = () => chooseList(b.dataset.list === "random" ? "random" : +b.dataset.list));
+  document.getElementById("custom").oninput = e => { S.custom = e.target.value; save(); };
+  document.getElementById("reset").onclick = () => {
+    if (!confirm("Start over from Game 1? This forgets which games and words have been played. Team names and your changes to the lists are kept.")) return;
+    localStorage.removeItem(USED_KEY);
+    localStorage.removeItem(PLAYED_KEY);
+    S.listChoice = 0;
+    drawList(); save(); render();
+  };
+  document.getElementById("start").onclick = startGame;
+}
+
+function renderFirst() {
+  app.innerHTML = `
+  <div class="screen">
+    <div class="top"><span>Word 1 of ${S.words.length}: the same for every team</span><button class="btn ghost small" id="back">← Setup</button></div>
+    <div class="middle">
+      <div class="wordcard"><div class="lbl">Everyone draws</div><div class="huge">${esc(S.words[0])}</div></div>
+    </div>
+    <div class="bottom">
+      <span class="hint">Show this to the first player from each team.</span>
+      <button class="btn big" id="go">Go! Start the clock</button>
+    </div>
+  </div>`;
+  document.getElementById("go").onclick = go;
+  document.getElementById("back").onclick = () => { S.phase = "setup"; save(); render(); };
+}
+
+function renderPlay() {
+  const now = Date.now();
+  const cards = S.teams.map((t, i) => {
+    const pos = t.given.length - 1;
+    if (t.finishedAt) {
+      const rank = S.finishOrder.indexOf(i) + 1;
+      return `<div class="team-wrap"><div class="team done" style="background:${t.color}">
+        <div class="nm">${esc(t.name)}</div>
+        <div><div class="medal">${medal(rank)}</div><div class="st">${ordinal(rank)}, ${fmt(t.finishedAt - S.startedAt)}</div></div>
+      </div>
+      <div class="row"><button class="btn ghost small" data-rename="${i}">✎ Rename</button></div></div>`;
+    }
+    const pct = Math.round((pos / S.words.length) * 100);
+    return `<div class="team-wrap">
+      <button class="team" data-team="${i}" style="background:${t.color}">
+        <div class="nm">${esc(t.name)}</div>
+        <div>
+          <div class="st">Drawing word ${pos + 1} of ${S.words.length}</div>
+          <div class="bar"><i style="width:${pct}%"></i></div>
+          <div class="since">On this word for <span data-since="${t.given[pos]}">${fmt(now - t.given[pos])}</span></div>
+          <div class="tap">Tap when they get it</div>
+        </div>
+      </button>
+      <div class="row">
+        <button class="btn ghost small repeat" data-repeat="${i}">👁 Show their current word</button>
+        <button class="btn ghost small" data-rename="${i}">✎ Rename</button>
+      </div>
+    </div>`;
+  }).join("");
+  app.innerHTML = `
+  <div class="wrap">
+    <div class="board-head">
+      <div class="clock">⏱ <span data-since="${S.startedAt}">${fmt(now - S.startedAt)}</span></div>
+      <div class="row">
+        <button class="btn ghost small" id="end">End game</button>
+        <button class="btn ghost small" id="new">New game</button>
+      </div>
+    </div>
+    <div class="teams">${cards}</div>
+  </div>`;
+  app.querySelectorAll("[data-team]").forEach(b => b.onclick = () => teamTap(+b.dataset.team));
+  app.querySelectorAll("[data-rename]").forEach(b => b.onclick = () => {
+    const i = +b.dataset.rename;
+    const n = prompt("New name for " + S.teams[i].name + ":", S.teams[i].name);
+    if (n && n.trim()) { S.teams[i].name = n.trim(); S.names[i] = n.trim(); save(); render(); }
+  });
+  app.querySelectorAll("[data-repeat]").forEach(b => b.onclick = () => { view = { screen: "repeat", team: +b.dataset.repeat, shownAt: Date.now() }; render(); });
+  document.getElementById("end").onclick = endGame;
+  document.getElementById("new").onclick = newGame;
+}
+
+function renderReveal() {
+  const t = S.teams[view.team], pos = t.given.length - 1;
+  document.body.style.background = t.color;
+  app.innerHTML = `
+  <div class="screen">
+    <div class="top"><span>${esc(t.name)}</span><span>Word ${pos + 1} of ${S.words.length}</span></div>
+    <div class="middle">
+      <div class="lastcard"><div class="lbl">✓ You just guessed</div><div class="mid">${esc(S.words[pos - 1])}</div></div>
+      <div class="wordcard"><div class="lbl">Now draw</div><div class="huge">${esc(S.words[pos])}</div></div>
+    </div>
+    <div class="bottom">
+      <button class="btn ghost small" id="undo">↩ Undo (wrong team)</button>
+      <button class="btn big" id="done">Done ✓</button>
+    </div>
+  </div>`;
+  document.getElementById("undo").onclick = () => undo(view.team);
+  document.getElementById("done").onclick = closeOverlay;
+}
+
+function renderFinish() {
+  const t = S.teams[view.team];
+  const rank = S.finishOrder.indexOf(view.team) + 1;
+  document.body.style.background = t.color;
+  app.innerHTML = `
+  <div class="screen">
+    <div class="top"><span>${esc(t.name)}</span><span>All ${S.words.length} words!</span></div>
+    <div class="middle">
+      <div class="lastcard"><div class="lbl">✓ Last word</div><div class="mid">${esc(S.words[S.words.length - 1])}</div></div>
+      <div class="celebrate">${medal(rank)} ${ordinal(rank)} place!</div>
+      <div class="lastcard"><div class="lbl">Time</div><div class="mid">${fmt(t.finishedAt - S.startedAt)}</div></div>
+    </div>
+    <div class="bottom">
+      <button class="btn ghost small" id="undo">↩ Undo (wrong team)</button>
+      <button class="btn big" id="done">Done ✓</button>
+    </div>
+  </div>`;
+  document.getElementById("undo").onclick = () => undo(view.team);
+  document.getElementById("done").onclick = closeOverlay;
+}
+
+function renderRepeat() {
+  const t = S.teams[view.team], pos = t.given.length - 1;
+  document.body.style.background = t.color;
+  app.innerHTML = `
+  <div class="screen">
+    <div class="top"><span>${esc(t.name)}</span><span>Word ${pos + 1} of ${S.words.length}</span></div>
+    <div class="middle">
+      <div class="wordcard"><div class="lbl">You're drawing</div><div class="huge">${esc(S.words[pos])}</div></div>
+    </div>
+    <div class="bottom"><span></span><button class="btn big" id="done">Back</button></div>
+  </div>`;
+  document.getElementById("done").onclick = () => { view = { screen: null }; render(); };
+}
+
+function renderResults() {
+  const end = S.endedAt || Date.now();
+  const order = S.finishOrder.concat(S.teams.map((_, i) => i).filter(i => !S.finishOrder.includes(i))
+    .sort((a, b) => S.teams[b].given.length - S.teams[a].given.length));
+  const rows = order.map((i, k) => {
+    const t = S.teams[i];
+    const res = t.finishedAt ? fmt(t.finishedAt - S.startedAt) : `reached word ${t.given.length} of ${S.words.length}`;
+    return `<tr><td>${t.finishedAt ? medal(k + 1) : "⏸"}</td><td><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:${t.color};margin-right:10px;vertical-align:middle"></span>${esc(t.name)}</td><td class="r">${res}</td></tr>`;
+  }).join("");
+
+  // which word took the longest, on average, among the teams that got past it
+  const per = S.words.map((w, wi) => {
+    const ds = S.teams.map(t => {
+      const a = t.given[wi], b = wi + 1 < t.given.length ? t.given[wi + 1] : (wi === S.words.length - 1 ? t.finishedAt : null);
+      return a && b ? b - a : null;
+    }).filter(d => d !== null);
+    return { w, avg: ds.length ? ds.reduce((x, y) => x + y, 0) / ds.length : null };
+  }).filter(x => x.avg !== null).sort((a, b) => b.avg - a.avg);
+  const hardest = per.slice(0, 3).map(x => `<tr><td>${esc(x.w)}</td><td class="r">${fmt(x.avg)} on average</td></tr>`).join("");
+  const fastest = per.length ? per[per.length - 1] : null;
+
+  app.innerHTML = `
+  <div class="wrap">
+    <h1>🏆 Results</h1>
+    <div class="panel"><table class="results">${rows}</table></div>
+    ${hardest ? `<h2>Hardest words</h2><div class="panel"><table class="results">${hardest}</table></div>` : ""}
+    ${fastest ? `<h2>Quickest guess</h2><div class="panel"><table class="results"><tr><td>${esc(fastest.w)}</td><td class="r">${fmt(fastest.avg)} on average</td></tr></table></div>` : ""}
+    <h2>The words</h2>
+    <div class="panel"><ol class="words">${S.words.map((w, i) => `<li><span class="n">${i + 1}</span><span class="w">${esc(w)}</span></li>`).join("")}</ol></div>
+    <div class="footer"><span></span><button class="btn big" id="new">New game →</button></div>
+  </div>`;
+  document.getElementById("new").onclick = newGame;
+}
+
+// live clocks without re-rendering (so a tap never lands mid-redraw)
+setInterval(() => {
+  const now = Date.now();
+  document.querySelectorAll("[data-since]").forEach(el => { el.textContent = fmt(now - +el.dataset.since); });
+}, 1000);
+
+window.addEventListener("storage", e => {
+  if (e.key !== KEY || !e.newValue) return;
+  S = load();
+  view = (S.view && S.view.screen && S.phase === "play" && S.teams[S.view.team]) ? S.view : { screen: null };
+  render();
+});
+
+if (S.phase === "play") wakeLock();
+render();
+</script>
+</body>
+</html>
