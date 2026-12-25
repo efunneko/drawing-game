@@ -275,7 +275,8 @@ a secret
     --radius: 22px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; height: 100%; }
+  html { min-height: 100%; background: var(--bg2); }
+  body { margin: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
     background: radial-gradient(ellipse at top, #1b4a33, var(--bg) 55%, var(--bg2));
@@ -283,7 +284,7 @@ a secret
     touch-action: manipulation;
     -webkit-user-select: none; user-select: none;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-    min-height: 100%;
+    min-height: 100vh;
   }
   button { font: inherit; cursor: pointer; border: 0; touch-action: manipulation; }
   input, textarea { font: inherit; -webkit-user-select: text; user-select: text; }
@@ -350,6 +351,53 @@ a secret
   table.results { width: 100%; border-collapse: collapse; font-size: 22px; }
   table.results td { padding: 12px 10px; border-bottom: 1px solid rgba(255,255,255,0.12); }
   table.results td.r { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* stats */
+  .tabs { margin: 18px 0 6px; }
+  .tabs .pill { display: inline-flex; align-items: center; }
+  .sw { display: inline-block; width: 16px; height: 16px; border-radius: 50%; margin-right: 8px; vertical-align: -2px; flex: none; }
+  .muted { color: #8a8a8a; }
+  table.results td.muted { color: #a9c7b4; }
+  table.results.tappable tr { cursor: pointer; }
+  .card { background: var(--card); color: var(--ink); border-radius: var(--radius); padding: 20px; }
+  .card.scroll { overflow-x: auto; }
+  .hint.dark { color: var(--muted); margin: 10px 0 0; }
+  .chartwrap { position: relative; }
+  .chartwrap svg { width: 100%; height: auto; display: block; touch-action: pan-y; font-family: inherit; }
+  .chartwrap .gl { stroke: #e7e0d2; stroke-width: 1; }
+  .chartwrap .fin { stroke: #b9ae98; stroke-width: 2; stroke-dasharray: 6 6; }
+  .chartwrap .ax { fill: #6b6b6b; font-size: 20px; }
+  .chartwrap .axt { fill: #6b6b6b; font-size: 18px; }
+  .chartwrap .ring { fill: none; stroke: var(--card); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+  .chartwrap .ln { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .chartwrap .dot { stroke: var(--card); stroke-width: 4; }
+  .chartwrap .lb { fill: var(--ink); font-size: 22px; font-weight: 700; paint-order: stroke; stroke: var(--card); stroke-width: 6px; stroke-linejoin: round; }
+  .chartwrap .xh { stroke: #1d1d1d; stroke-width: 2; stroke-dasharray: 4 4; }
+  .tip { position: absolute; top: 12px; background: #fff; color: var(--ink); border-radius: 14px; padding: 12px 16px; font-size: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); pointer-events: none; white-space: nowrap; line-height: 1.6; }
+  .tiles { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .tile { background: var(--card); color: var(--ink); border-radius: 18px; padding: 18px 20px; }
+  .tile .big { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .tile .tl { font-size: 17px; color: #444; margin-top: 4px; }
+  table.grid { border-collapse: collapse; width: 100%; font-size: 18px; }
+  table.grid th { text-align: left; font-size: 15px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; padding: 8px 10px; border-bottom: 2px solid #e7e0d2; white-space: nowrap; }
+  table.grid td { padding: 8px 10px; border-bottom: 1px solid #efe8da; font-variant-numeric: tabular-nums; }
+  table.grid .r { text-align: right; }
+  table.grid td.best { font-weight: 800; }
+  .legend { display: flex; gap: 22px; flex-wrap: wrap; font-size: 16px; color: #444; margin-bottom: 14px; align-items: center; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .lgfill { display: inline-block; width: 26px; height: 14px; border-radius: 0 4px 4px 0; }
+  .lgtick { display: inline-block; width: 3px; height: 22px; background: #1d1d1d; border-radius: 2px; }
+  .bars { display: flex; flex-direction: column; gap: 8px; }
+  .barrow { display: grid; grid-template-columns: 30px minmax(110px, 210px) 1fr minmax(150px, auto); gap: 12px; align-items: center; font-size: 18px; }
+  .barrow .bw { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .barrow .bv { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 17px; }
+  .track { position: relative; height: 26px; display: flex; align-items: center; }
+  .track .fill { display: block; height: 18px; border-radius: 0 4px 4px 0; }
+  .track .tick { position: absolute; top: 0; width: 3px; height: 26px; background: #1d1d1d; border-radius: 2px; margin-left: -1px; }
+  @media (max-width: 700px) { .barrow { grid-template-columns: 24px 1fr; } .barrow .track, .barrow .bv { grid-column: 2; } }
+  .past { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 12px; }
+  .pastgame { background: var(--card); color: var(--ink); border-radius: 18px; padding: 18px 20px; text-align: left; font-size: 18px; line-height: 1.6; }
+  .pastgame .pw { font-weight: 800; font-size: 20px; }
 </style>
 </head>
 <body>
@@ -385,7 +433,8 @@ function nextPreset() {
   return "random";
 }
 
-const COLORS = ["#c0392b", "#1e8449", "#2471a3", "#b7860b", "#7d3c98"];
+// Checked for colour-blind separation on the stats charts; teams 4 and 5 also get dashed lines there.
+const COLORS = ["#a93226", "#2e9e5b", "#2471a3", "#b7860b", "#7d3c98"];
 const DEFAULT_NAMES = ["Red Team", "Green Team", "Blue Team", "Gold Team", "Purple Team"];
 
 const KEY = "drawingGame.state.v1";
@@ -417,6 +466,7 @@ function load() {
     const s = JSON.parse(localStorage.getItem(KEY));
     if (s && s.phase) {
       if (s.listChoice === undefined) { s.listChoice = nextPreset(); if (s.phase === "setup") s.words = []; }
+      (s.teams || []).forEach((t, i) => { t.color = COLORS[i]; });
       return s;
     }
   } catch (e) {}
@@ -570,12 +620,12 @@ function undo(i) {
 function closeOverlay() {
   if (view.shownAt && Date.now() - view.shownAt < 500) return; // swallow a double-tap
   view = { screen: null };
-  if (S.phase === "play" && S.teams.every(t => t.finishedAt)) { S.phase = "results"; S.endedAt = Date.now(); save(); }
+  if (S.phase === "play" && S.teams.every(t => t.finishedAt)) { S.phase = "results"; S.endedAt = Date.now(); save(); archive(); }
   render();
 }
 function endGame() {
   if (!confirm("End the game now and show the results?")) return;
-  S.phase = "results"; S.endedAt = Date.now(); view = { screen: null }; save(); render();
+  S.phase = "results"; S.endedAt = Date.now(); view = { screen: null }; save(); archive(); render();
 }
 function newGame() {
   if (S.phase !== "setup" && S.phase !== "results" && !confirm("Abandon this game and set up a new one?")) return;
@@ -611,6 +661,7 @@ function render() {
   if (view.screen === "reveal") return renderReveal();
   if (view.screen === "finish") return renderFinish();
   if (view.screen === "repeat") return renderRepeat();
+  if (view.screen === "stats") return renderResults();
   if (S.phase === "setup") return renderSetup();
   if (S.phase === "first") return renderFirst();
   if (S.phase === "play") return renderPlay();
@@ -668,7 +719,10 @@ function renderSetup() {
     </div>
 
     <div class="footer">
-      <button class="btn ghost small" id="reset">⟲ Reset to Game 1</button>
+      <div class="row">
+        <button class="btn ghost small" id="reset">⟲ Reset to Game 1</button>
+        ${gameHistory().length ? `<button class="btn ghost small" id="paststats">📊 Earlier games' stats</button>` : ""}
+      </div>
       <button class="btn big" id="start">Start game →</button>
     </div>
   </div>`;
@@ -693,6 +747,8 @@ function renderSetup() {
   const rp = document.getElementById("resetpreset"); if (rp) rp.onclick = () => { if (confirm("Put this list back the way it is in the file?")) resetPreset(); };
   app.querySelectorAll("[data-list]").forEach(b => b.onclick = () => chooseList(b.dataset.list === "random" ? "random" : +b.dataset.list));
   document.getElementById("custom").oninput = e => { S.custom = e.target.value; save(); };
+  const ps = document.getElementById("paststats");
+  if (ps) ps.onclick = () => { statsView = { tab: "past", game: gameHistory()[0].startedAt }; view = { screen: "stats" }; render(); window.scrollTo(0, 0); };
   document.getElementById("reset").onclick = () => {
     if (!confirm("Start over from Game 1? This forgets which games and words have been played. Team names and your changes to the lists are kept.")) return;
     localStorage.removeItem(USED_KEY);
@@ -824,38 +880,346 @@ function renderRepeat() {
   document.getElementById("done").onclick = () => { view = { screen: null }; render(); };
 }
 
-function renderResults() {
-  const end = S.endedAt || Date.now();
-  const order = S.finishOrder.concat(S.teams.map((_, i) => i).filter(i => !S.finishOrder.includes(i))
-    .sort((a, b) => S.teams[b].given.length - S.teams[a].given.length));
-  const rows = order.map((i, k) => {
-    const t = S.teams[i];
-    const res = t.finishedAt ? fmt(t.finishedAt - S.startedAt) : `reached word ${t.given.length} of ${S.words.length}`;
-    return `<tr><td>${t.finishedAt ? medal(k + 1) : "⏸"}</td><td><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:${t.color};margin-right:10px;vertical-align:middle"></span>${esc(t.name)}</td><td class="r">${res}</td></tr>`;
+// ---------------------------------------------------------------- game history
+// Every finished game is kept (newest first) so its stats can be looked at later.
+const HISTORY_KEY = "drawingGame.history.v1";
+function gameHistory() { try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; } catch (e) { return []; } }
+function snapshot() {
+  return {
+    startedAt: S.startedAt, endedAt: S.endedAt, words: S.words.slice(), listChoice: S.listChoice,
+    finishOrder: S.finishOrder.slice(),
+    teams: S.teams.map(t => ({ name: t.name, given: t.given.slice(), finishedAt: t.finishedAt }))
+  };
+}
+function archive() {
+  if (S.phase !== "results" || !S.startedAt) return;
+  const h = gameHistory().filter(g => g.startedAt !== S.startedAt);
+  h.unshift(snapshot());
+  store(HISTORY_KEY, JSON.stringify(h.slice(0, 50)));
+}
+
+// ---------------------------------------------------------------- stats
+// All of these take a game record: { words, teams[{name, given[], finishedAt}], finishOrder, startedAt, endedAt }.
+// given[w] is when the team was handed word w; they got word w when they were handed w+1 (or finished).
+function doneCount(g, t) { return t.finishedAt ? g.words.length : Math.max(0, t.given.length - 1); }
+function gotAt(g, t, w) { // ms into the game when the team got word w, or null
+  const ts = w + 1 < g.words.length ? t.given[w + 1] : t.finishedAt;
+  return ts ? ts - g.startedAt : null;
+}
+function wordTime(g, t, w) {
+  const b = gotAt(g, t, w);
+  return b !== null && t.given[w] ? b - (t.given[w] - g.startedAt) : null;
+}
+function gameLength(g) {
+  if (g.teams.every(t => t.finishedAt)) return Math.max(...g.teams.map(t => t.finishedAt)) - g.startedAt;
+  return (g.endedAt || Date.now()) - g.startedAt;
+}
+function ranking(g) {
+  const rest = g.teams.map((_, i) => i).filter(i => !g.finishOrder.includes(i)).sort((a, b) => {
+    const da = doneCount(g, g.teams[a]), db = doneCount(g, g.teams[b]);
+    if (da !== db) return db - da;
+    return (da ? gotAt(g, g.teams[a], da - 1) : 0) - (db ? gotAt(g, g.teams[b], db - 1) : 0);
+  });
+  return g.finishOrder.concat(rest);
+}
+function bestOnWord(g, w) { // quickest team on word w: { i, d, n (teams that got it) }
+  let best = null, n = 0;
+  g.teams.forEach((t, i) => { const d = wordTime(g, t, w); if (d !== null) { n++; if (!best || d < best.d) best = { i, d }; } });
+  return best ? Object.assign(best, { n }) : null;
+}
+function avgOnWord(g, w) {
+  const ds = g.teams.map(t => wordTime(g, t, w)).filter(d => d !== null);
+  return ds.length ? ds.reduce((a, b) => a + b, 0) / ds.length : null;
+}
+// Who led (most words, alone) and for how long; how often the lead changed hands.
+function leadStats(g) {
+  const ev = [];
+  g.teams.forEach((t, i) => { for (let w = 0; w < doneCount(g, t); w++) ev.push([gotAt(g, t, w), i]); });
+  ev.sort((a, b) => a[0] - b[0]);
+  const c = g.teams.map(() => 0), leadMs = g.teams.map(() => 0);
+  let leader = null, last = null, changes = 0, since = 0;
+  ev.forEach(([at, i]) => {
+    if (leader !== null) leadMs[leader] += at - since;
+    since = at;
+    c[i]++;
+    const mx = Math.max(...c), top = c.map((v, k) => v === mx ? k : -1).filter(k => k >= 0);
+    leader = top.length === 1 ? top[0] : null;
+    if (leader !== null && leader !== last) { if (last !== null) changes++; last = leader; }
+  });
+  if (leader !== null) leadMs[leader] += Math.max(0, gameLength(g) - since);
+  return { changes, leadMs };
+}
+function bestRun(g, t, len) { // quickest `len` words in a row
+  let best = null;
+  for (let w = 0; w + len <= doneCount(g, t); w++) {
+    let sum = 0;
+    for (let k = w; k < w + len; k++) sum += wordTime(g, t, k);
+    if (!best || sum < best.sum) best = { from: w, sum };
+  }
+  return best;
+}
+
+// ---------------------------------------------------------------- the race chart
+// Monotone cubic (Fritsch–Carlson): smooth through every point and never overshoots,
+// so a line never dips back down or rises above the finish.
+function smoothPath(p) {
+  const n = p.length;
+  if (n < 2) return n ? `M${p[0][0]},${p[0][1]}` : "";
+  const m = [], tg = [];
+  for (let k = 0; k < n - 1; k++) { const dx = p[k + 1][0] - p[k][0]; m.push(dx ? (p[k + 1][1] - p[k][1]) / dx : 0); }
+  tg[0] = m[0]; tg[n - 1] = m[n - 2];
+  for (let k = 1; k < n - 1; k++) tg[k] = m[k - 1] * m[k] <= 0 ? 0 : (m[k - 1] + m[k]) / 2;
+  for (let k = 0; k < n - 1; k++) {
+    if (m[k] === 0) { tg[k] = 0; tg[k + 1] = 0; continue; }
+    const a = tg[k] / m[k], b = tg[k + 1] / m[k], s = a * a + b * b;
+    if (s > 9) { const r = 3 / Math.sqrt(s); tg[k] = r * a * m[k]; tg[k + 1] = r * b * m[k]; }
+  }
+  let d = `M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
+  for (let k = 0; k < n - 1; k++) {
+    const dx = (p[k + 1][0] - p[k][0]) / 3;
+    d += `C${(p[k][0] + dx).toFixed(1)},${(p[k][1] + tg[k] * dx).toFixed(1)} ${(p[k + 1][0] - dx).toFixed(1)},${(p[k + 1][1] - tg[k + 1] * dx).toFixed(1)} ${p[k + 1][0].toFixed(1)},${p[k + 1][1].toFixed(1)}`;
+  }
+  return d;
+}
+const CHART = { W: 1000, H: 520, l: 70, r: 240, t: 30, b: 64 };
+let raceData = null;
+function raceChart(g) {
+  const { W, H, l, r, t: top, b } = CHART, pw = W - l - r, ph = H - top - b;
+  const N = g.words.length, T = Math.max(60000, gameLength(g));
+  const x = ms => l + (ms / T) * pw, y = k => top + ph - (k / N) * ph;
+  raceData = { g, T, x0: l, pw };
+  const order = ranking(g);
+
+  let grid = "";
+  const mins = T / 60000, step = [1, 2, 5, 10, 15, 20, 30, 60].find(s => mins / s <= 8) || 120;
+  for (let mm = 0; mm <= mins + 1e-9; mm += step) {
+    const X = x(mm * 60000);
+    grid += `<line class="gl" x1="${X}" x2="${X}" y1="${top}" y2="${top + ph}"/><text class="ax" x="${X}" y="${top + ph + 30}" text-anchor="middle">${mm}</text>`;
+  }
+  const ys = N <= 12 ? 2 : 5;
+  for (let k = 0; k < N; k += ys) grid += `<line class="gl" x1="${l}" x2="${l + pw}" y1="${y(k)}" y2="${y(k)}"/><text class="ax" x="${l - 14}" y="${y(k) + 7}" text-anchor="end">${k}</text>`;
+  grid += `<line class="fin" x1="${l}" x2="${l + pw}" y1="${y(N)}" y2="${y(N)}"/><text class="ax" x="${l - 14}" y="${y(N) + 7}" text-anchor="end">${N}</text>`;
+  grid += `<text class="axt" x="${l + pw / 2}" y="${H - 6}" text-anchor="middle">minutes into the game</text>`;
+  grid += `<text class="axt" transform="translate(18 ${top + ph / 2}) rotate(-90)" text-anchor="middle">words guessed</text>`;
+
+  // draw the winner last so it sits on top
+  let lines = "", dots = "", labels = [];
+  order.slice().reverse().forEach(i => {
+    const t = g.teams[i], done = doneCount(g, t);
+    const pts = [[x(0), y(0)]];
+    for (let w = 0; w < done; w++) pts.push([x(gotAt(g, t, w)), y(w + 1)]);
+    if (!t.finishedAt) pts.push([x(T), y(done)]);
+    const d = smoothPath(pts), dash = i >= 3 ? ` stroke-dasharray="20 14"` : "";
+    lines += `<path d="${d}" class="ring"/><path d="${d}" stroke="${COLORS[i]}" class="ln"${dash}/>`;
+    const end = pts[pts.length - 1];
+    dots += `<circle cx="${end[0]}" cy="${end[1]}" r="10" fill="${COLORS[i]}" class="dot"/>`;
+    const rank = order.indexOf(i) + 1, name = t.name.length > 15 ? t.name.slice(0, 14) + "…" : t.name;
+    labels.push({ i, rank, y: end[1], text: (t.finishedAt && rank <= 3 ? medal(rank) + " " : "") + name });
+  });
+  // names in a column right of the plot, level with each line's end, in finishing order where they meet
+  labels.sort((a, b) => a.y - b.y || a.rank - b.rank);
+  let floor = -Infinity;
+  const lx = l + pw + 30;
+  const lbl = labels.map(lb => {
+    const ly = Math.max(lb.y, floor + 34); floor = ly;
+    return `<circle cx="${lx}" cy="${ly}" r="8" fill="${COLORS[lb.i]}"/><text class="lb" x="${lx + 16}" y="${ly + 7}">${esc(lb.text)}</text>`;
   }).join("");
 
-  // which word took the longest, on average, among the teams that got past it
-  const per = S.words.map((w, wi) => {
-    const ds = S.teams.map(t => {
-      const a = t.given[wi], b = wi + 1 < t.given.length ? t.given[wi + 1] : (wi === S.words.length - 1 ? t.finishedAt : null);
-      return a && b ? b - a : null;
-    }).filter(d => d !== null);
-    return { w, avg: ds.length ? ds.reduce((x, y) => x + y, 0) / ds.length : null };
-  }).filter(x => x.avg !== null).sort((a, b) => b.avg - a.avg);
-  const hardest = per.slice(0, 3).map(x => `<tr><td>${esc(x.w)}</td><td class="r">${fmt(x.avg)} on average</td></tr>`).join("");
-  const fastest = per.length ? per[per.length - 1] : null;
+  return `<div class="chartwrap" id="race">
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Words guessed over time by each team">
+      ${grid}${lines}${dots}${lbl}
+      <line id="xh" class="xh" x1="0" x2="0" y1="${top}" y2="${top + ph}" visibility="hidden"/>
+      <rect id="hit" x="${l}" y="0" width="${pw}" height="${H}" fill="transparent"/>
+    </svg>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+  <p class="hint dark">Tap or drag across the chart to see where everyone was at that moment.</p>`;
+}
+function wireRace() {
+  const wrap = document.getElementById("race");
+  if (!wrap || !raceData) return;
+  const svg = wrap.querySelector("svg"), xh = document.getElementById("xh"), tip = document.getElementById("tip");
+  const show = e => {
+    const rect = svg.getBoundingClientRect(), vx = (e.clientX - rect.left) / rect.width * CHART.W;
+    const { g, T, x0, pw } = raceData;
+    const ms = Math.max(0, Math.min(T, (vx - x0) / pw * T)), X = x0 + ms / T * pw;
+    xh.setAttribute("x1", X); xh.setAttribute("x2", X); xh.setAttribute("visibility", "visible");
+    const rows = g.teams.map((t, i) => {
+      let k = 0; for (let w = 0; w < doneCount(g, t); w++) if (gotAt(g, t, w) <= ms) k++;
+      return { i, k, name: t.name };
+    }).sort((a, b) => b.k - a.k);
+    tip.innerHTML = `<b>${fmt(ms)}</b>` + rows.map(r =>
+      `<div><span class="sw" style="background:${COLORS[r.i]}"></span>${esc(r.name)}: <b>${r.k}</b> word${r.k === 1 ? "" : "s"}</div>`).join("");
+    tip.hidden = false;
+    const px = X / CHART.W * rect.width;
+    tip.style.left = (px > rect.width / 2 ? px - tip.offsetWidth - 14 : px + 14) + "px";
+  };
+  svg.addEventListener("pointerdown", show);
+  svg.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || e.buttons) show(e); });
+}
+
+// ---------------------------------------------------------------- results screens
+let statsView = { tab: "all", game: null }; // tab: "all" | team index | "past"; game: startedAt of a past game
+function viewedGame() {
+  if (statsView.game) { const g = gameHistory().find(h => h.startedAt === statsView.game); if (g) return g; }
+  return snapshot();
+}
+function listName(g) { return g.listChoice === "random" || g.listChoice === undefined ? "Random list" : "Game " + (g.listChoice + 1) + " list"; }
+function when(ts) { return new Date(ts).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
+function tile(big, label) { return `<div class="tile"><div class="big">${big}</div><div class="tl">${label}</div></div>`; }
+function teamDot(i) { return `<span class="sw" style="background:${COLORS[i]}"></span>`; }
+
+function renderResults() {
+  const g = viewedGame(), past = gameHistory();
+  const isCurrent = S.phase === "results" && (!statsView.game || statsView.game === S.startedAt);
+  const tabs = [`<button class="pill ${statsView.tab === "all" ? "on" : ""}" data-tab="all">Overall</button>`]
+    .concat(g.teams.map((t, i) => `<button class="pill ${statsView.tab === i ? "on" : ""}" data-tab="${i}">${teamDot(i)}${esc(t.name)}</button>`))
+    .concat(past.length ? [`<button class="pill ${statsView.tab === "past" ? "on" : ""}" data-tab="past">Past games (${past.length})</button>`] : [])
+    .join("");
+  let body;
+  if (statsView.tab === "past") body = pastGames(past);
+  else if (statsView.tab === "all") body = overall(g);
+  else body = teamPage(g, statsView.tab);
 
   app.innerHTML = `
   <div class="wrap">
     <h1>🏆 Results</h1>
-    <div class="panel"><table class="results">${rows}</table></div>
-    ${hardest ? `<h2>Hardest words</h2><div class="panel"><table class="results">${hardest}</table></div>` : ""}
-    ${fastest ? `<h2>Quickest guess</h2><div class="panel"><table class="results"><tr><td>${esc(fastest.w)}</td><td class="r">${fmt(fastest.avg)} on average</td></tr></table></div>` : ""}
-    <h2>The words</h2>
-    <div class="panel"><ol class="words">${S.words.map((w, i) => `<li><span class="n">${i + 1}</span><span class="w">${esc(w)}</span></li>`).join("")}</ol></div>
-    <div class="footer"><span></span><button class="btn big" id="new">New game →</button></div>
+    <p class="sub">${isCurrent ? "This game" : "Earlier game"}: ${when(g.startedAt)} · ${listName(g)} · ${fmt(gameLength(g))}</p>
+    <div class="row tabs">${tabs}</div>
+    ${body}
+    <div class="footer">
+      ${isCurrent || S.phase !== "results" ? "<span></span>" : `<button class="btn ghost" id="latest">← Back to this game</button>`}
+      ${S.phase === "results" ? `<button class="btn big" id="new">New game →</button>` : `<button class="btn big" id="tosetup">Back to setup</button>`}
+    </div>
   </div>`;
-  document.getElementById("new").onclick = newGame;
+  app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+    statsView.tab = b.dataset.tab === "all" || b.dataset.tab === "past" ? b.dataset.tab : +b.dataset.tab;
+    render(); window.scrollTo(0, 0);
+  });
+  app.querySelectorAll("[data-game]").forEach(b => b.onclick = () => { statsView = { tab: "all", game: +b.dataset.game }; render(); window.scrollTo(0, 0); });
+  const lt = document.getElementById("latest"); if (lt) lt.onclick = () => { statsView = { tab: "all", game: null }; render(); };
+  const nw = document.getElementById("new"); if (nw) nw.onclick = () => { statsView = { tab: "all", game: null }; newGame(); };
+  const ts = document.getElementById("tosetup"); if (ts) ts.onclick = () => { statsView = { tab: "all", game: null }; view = { screen: null }; render(); };
+  wireRace();
+}
+
+function overall(g) {
+  const order = ranking(g), winner = g.finishOrder.length ? g.teams[g.finishOrder[0]] : null;
+  const rows = order.map((i, k) => {
+    const t = g.teams[i];
+    const res = t.finishedAt ? fmt(t.finishedAt - g.startedAt) : `${doneCount(g, t)} of ${g.words.length} words`;
+    const gap = t.finishedAt && winner && k > 0 ? `+${fmt(t.finishedAt - winner.finishedAt)}` : "";
+    return `<tr data-tab="${i}"><td>${t.finishedAt ? medal(k + 1) : "⏸"}</td><td>${teamDot(i)}${esc(t.name)}</td><td class="r">${res}</td><td class="r muted">${gap}</td></tr>`;
+  }).join("");
+
+  const lead = leadStats(g);
+  const tiles = [];
+  tiles.push(tile(lead.changes, lead.changes === 1 ? "time the lead changed hands" : "times the lead changed hands"));
+  const fin = g.finishOrder.map(i => g.teams[i]);
+  if (fin.length >= 2) {
+    let gap = null;
+    for (let k = 1; k < fin.length; k++) { const d = fin[k].finishedAt - fin[k - 1].finishedAt; if (!gap || d < gap.d) gap = { d, a: fin[k - 1], b: fin[k] }; }
+    tiles.push(tile(fmt(gap.d), `closest finish: ${esc(gap.a.name)} and ${esc(gap.b.name)}`));
+  }
+  const perWord = g.words.map((w, i) => ({ w, i, avg: avgOnWord(g, i), best: bestOnWord(g, i) })).filter(x => x.avg !== null);
+  if (perWord.length) {
+    const hard = perWord.slice().sort((a, b) => b.avg - a.avg)[0];
+    tiles.push(tile(fmt(hard.avg), `hardest word, on average: <b>${esc(hard.w)}</b>`));
+    const quick = perWord.slice().sort((a, b) => a.best.d - b.best.d)[0];
+    tiles.push(tile(fmt(quick.best.d), `quickest guess: ${esc(g.teams[quick.best.i].name)} with <b>${esc(quick.w)}</b>`));
+    let slow = null;
+    g.teams.forEach(t => g.words.forEach((w, i) => { const d = wordTime(g, t, i); if (d !== null && (!slow || d > slow.d)) slow = { d, t, w }; }));
+    tiles.push(tile(fmt(slow.d), `longest struggle: ${esc(slow.t.name)} with <b>${esc(slow.w)}</b>`));
+  }
+  const most = lead.leadMs.indexOf(Math.max(...lead.leadMs));
+  if (lead.leadMs[most] > 0) tiles.push(tile(fmt(lead.leadMs[most]), `${esc(g.teams[most].name)} spent the longest in the lead`));
+
+  // word by word: every team's time on every word, quickest marked
+  const head = `<tr><th>#</th><th>Word</th>${g.teams.map((t, i) => `<th class="r">${teamDot(i)}${esc(t.name)}</th>`).join("")}<th class="r">Average</th></tr>`;
+  const body = g.words.map((w, wi) => {
+    const best = bestOnWord(g, wi), avg = avgOnWord(g, wi);
+    const cells = g.teams.map((t, i) => {
+      const d = wordTime(g, t, wi);
+      if (d === null) return `<td class="r muted">–</td>`;
+      const star = best && best.i === i && best.n > 1;
+      return `<td class="r${star ? " best" : ""}">${fmt(d)}${star ? " ★" : ""}</td>`;
+    }).join("");
+    return `<tr><td class="muted">${wi + 1}</td><td>${esc(w)}</td>${cells}<td class="r muted">${avg !== null ? fmt(avg) : "–"}</td></tr>`;
+  }).join("");
+
+  return `
+    <div class="panel"><table class="results tappable">${rows}</table>
+      <p class="hint" style="margin:10px 0 0">Tap a team for its own stats.</p></div>
+    <h2>The race</h2>
+    <div class="card">${raceChart(g)}</div>
+    <h2>Numbers</h2>
+    <div class="tiles">${tiles.join("")}</div>
+    <h2>Word by word</h2>
+    <div class="card scroll"><table class="grid">${head}${body}</table>
+      <p class="hint dark">★ = quickest team on that word.</p></div>`;
+}
+
+function teamPage(g, ti) {
+  const t = g.teams[ti], order = ranking(g), rank = order.indexOf(ti) + 1, done = doneCount(g, t);
+  const times = g.words.map((_, w) => wordTime(g, t, w));
+  const got = times.map((d, w) => ({ d, w })).filter(x => x.d !== null);
+  const lead = leadStats(g);
+  const quickestOn = g.words.filter((_, w) => { const b = bestOnWord(g, w); return b && b.i === ti && b.n > 1; }).length;
+
+  const tiles = [];
+  tiles.push(tile(t.finishedAt ? `${medal(rank)} ${ordinal(rank)}` : `${ordinal(rank)}`, t.finishedAt ? `in ${fmt(t.finishedAt - g.startedAt)}` : `${done} of ${g.words.length} words`));
+  if (got.length) {
+    const sum = got.reduce((a, x) => a + x.d, 0);
+    tiles.push(tile(fmt(sum / got.length), "average per word"));
+    const fast = got.slice().sort((a, b) => a.d - b.d)[0], slow = got.slice().sort((a, b) => b.d - a.d)[0];
+    tiles.push(tile(fmt(fast.d), `fastest: <b>${esc(g.words[fast.w])}</b>`));
+    tiles.push(tile(fmt(slow.d), `slowest: <b>${esc(g.words[slow.w])}</b>`));
+  }
+  if (g.teams.length > 1) tiles.push(tile(quickestOn, `word${quickestOn === 1 ? "" : "s"} where they were the quickest team`));
+  tiles.push(tile(fmt(lead.leadMs[ti]), "in the lead (on their own)"));
+  const run = bestRun(g, t, 3);
+  if (run) tiles.push(tile(fmt(run.sum), `hot streak: words ${run.from + 1}–${run.from + 3} in a row`));
+
+  // one bar per word, all on the same scale across every team's page
+  const all = [];
+  g.teams.forEach(tt => g.words.forEach((_, w) => { const d = wordTime(g, tt, w); if (d !== null) all.push(d); }));
+  const max = Math.max(1, ...all);
+  const bars = g.words.map((w, wi) => {
+    const d = times[wi], best = bestOnWord(g, wi);
+    let track;
+    if (d === null) {
+      track = `<span class="muted">${t.given[wi] ? "still drawing when the game ended" : "didn't get this far"}</span>`;
+    } else {
+      const mark = best && best.i !== ti
+        ? `<i class="tick" style="left:${best.d / max * 100}%" title="Quickest: ${esc(g.teams[best.i].name)}, ${fmt(best.d)}"></i>` : "";
+      track = `<div class="track"><i class="fill" style="width:${Math.max(1, d / max * 100)}%;background:${COLORS[ti]}"></i>${mark}</div>`;
+    }
+    const star = d !== null && best && best.i === ti && best.n > 1;
+    const val = d === null ? "" : fmt(d) + (star ? " ★" : "");
+    const who = d !== null && best && best.i !== ti ? `<span class="muted"> (${esc(g.teams[best.i].name)} ${fmt(best.d)})</span>` : "";
+    return `<div class="barrow"><span class="muted">${wi + 1}</span><span class="bw">${esc(w)}</span>${track}<span class="bv">${val}${who}</span></div>`;
+  }).join("");
+
+  return `
+    <h2 style="display:flex;align-items:center;gap:12px">${teamDot(ti)}${esc(t.name)}</h2>
+    <div class="tiles">${tiles.join("")}</div>
+    <h2>Every word</h2>
+    <div class="card">
+      <div class="legend"><span><i class="lgfill" style="background:${COLORS[ti]}"></i>${esc(t.name)}'s time</span><span><i class="lgtick"></i>quickest other team</span><span>★ quickest of all</span></div>
+      <div class="bars">${bars}</div>
+    </div>`;
+}
+
+function pastGames(past) {
+  return `<div class="past">${past.map(g => {
+    const w = g.finishOrder.length ? g.teams[g.finishOrder[0]] : null;
+    const wi = g.finishOrder.length ? g.finishOrder[0] : -1;
+    return `<button class="pastgame" data-game="${g.startedAt}">
+      <div class="pw">${when(g.startedAt)}</div>
+      <div>${listName(g)} · ${fmt(gameLength(g))}</div>
+      <div>${w ? `🥇 ${teamDot(wi)}${esc(w.name)}` : "nobody finished"}</div>
+    </button>`;
+  }).join("")}</div>`;
 }
 
 // live clocks without re-rendering (so a tap never lands mid-redraw)
@@ -872,6 +1236,7 @@ window.addEventListener("storage", e => {
 });
 
 if (S.phase === "play") wakeLock();
+archive(); // a game that ended before history existed is kept too
 render();
 </script>
 </body>
